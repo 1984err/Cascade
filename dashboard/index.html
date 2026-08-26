@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>CASCADE Research Laboratory</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header>
+    <div><p class="eyebrow">ETH VOLATILITY RESEARCH</p><h1>CASCADE LAB</h1></div>
+    <div class="header-actions"><span id="updated">Waiting for data</span><button id="refresh" class="primary">Refresh market</button></div>
+  </header>
+  <main>
+    <div id="notice" role="status"></div>
+    <section class="hero">
+      <div><span>ETH / USDT</span><strong id="price">—</strong><small id="priceDelta">No history yet</small></div>
+      <div class="signal"><span id="phase">RESEARCH STATUS</span><strong id="action">LOADING</strong><div class="score"><i id="scoreBar"></i></div><small id="reasons">Collecting comparable shadow outcomes…</small></div>
+      <div><span>Research reference</span><strong id="target">—</strong><small>Experimental shadow level only; no order placement or Telegram</small></div>
+    </section>
+
+    <section class="stats legacy-ui" aria-label="Portfolio summary">
+      <article><span>Active capital</span><strong id="invested">$0.00</strong><small id="openCount">0 open lots</small></article>
+      <article><span>Unrealized P&amp;L</span><strong id="unrealized">$0.00</strong><small>At current ETH price</small></article>
+      <article><span>Realized P&amp;L</span><strong id="realized">$0.00</strong><small>From closed lots</small></article>
+      <article><span>Profitable target zone</span><strong id="targetsReady">0</strong><small>Silent until live data confirms the run is cooling</small></article>
+      <article><span>Project APR</span><strong id="projectApr">—</strong><small id="strategyAge">Set strategy start date</small></article>
+      <article><span>Overall gain</span><strong id="projectReturn">—</strong><small>Total P&amp;L ÷ cumulative deployed capital</small></article>
+      <article><span>CASCADE capital</span><strong id="managedActive">$0.00</strong><small id="managedDetail">$2,000 deployable</small></article>
+      <article><span>Undeployed runway</span><strong id="protectedReserve">$0.00</strong><small>Still available for deeper cascade rungs</small></article>
+      <article><span>Suggested next lot</span><strong id="suggestedLot">$0.00</strong><small>Only funded when an add window clears every limit</small></article>
+    </section>
+
+    <section class="grid-main">
+      <article class="panel chart-panel">
+        <div class="panel-head"><div><span>Market</span><h2>ETH observations</h2></div><small>Collected by CASCADE</small></div>
+        <canvas id="chart" height="260" aria-label="ETH price observation chart"></canvas>
+        <div class="market-grid" id="marketMetrics"></div>
+      </article>
+
+      <article class="panel entry-panel legacy-ui">
+        <div class="panel-head"><div><span>Manual execution</span><h2>Add or edit a strategy lot</h2></div></div>
+        <form id="addLot">
+          <input id="lotId" name="id" type="hidden">
+          <label>Entry price (USD)<input id="lotPrice" name="price" type="number" min="0.01" step="0.01" required></label>
+          <label>Amount invested (USD)<input name="usd" type="number" min="0.01" step="0.01" value="150" required></label>
+          <label>Trade status<select id="tradeStatus" name="status"><option value="open">Open</option><option value="closed">Closed</option></select></label>
+          <div id="closeFields" hidden>
+            <label>Exit price (USD)<input name="exit_price" type="number" min="0.01" step="0.01"></label>
+          </div>
+          <output id="lotPreview">Enter a price to calculate ETH and target.</output>
+          <div class="row"><button id="saveLot" class="primary" type="submit">Add trade</button><button id="cancelEdit" type="button" hidden>Cancel edit</button></div>
+        </form>
+        <p class="hint">Only add a lot after you actually buy. New trades count against the managed $2,000 pool; existing trades remain grandfathered tracking history. CASCADE never places the order.</p>
+      </article>
+    </section>
+
+    <section class="panel legacy-ui">
+      <div class="panel-head"><div><span>Strategy ledger</span><h2>Active lots</h2></div></div>
+      <div class="table-wrap"><table><thead><tr><th>Entry</th><th>Invested</th><th>ETH</th><th>Target</th><th>P&amp;L</th><th></th></tr></thead><tbody id="activeLots"></tbody></table></div>
+      <div class="panel-head subhead"><div><h2>Closed trades</h2></div></div>
+      <div class="table-wrap"><table><thead><tr><th>Entry</th><th>Exit</th><th>Invested</th><th>ETH</th><th>Realized P&amp;L</th><th></th></tr></thead><tbody id="closedLots"></tbody></table></div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head"><div><span>Forward research</span><h2>Benchmark and challenger laboratory</h2></div><small id="researchProtocol">CASCADE-RESEARCH-2.0</small></div>
+      <div class="learning-grid">
+        <div><span>Operating mode</span><strong id="researchMode">Research baseline</strong></div>
+        <div><span>Promotion status</span><strong id="promotionStatus">No challenger validated</strong></div>
+      </div>
+      <p class="hint">Pre-audit diagnostic table only. These policies share market paths and must not be interpreted as independent evidence or ranked as proven strategies.</p>
+      <div class="table-wrap"><table><thead><tr><th>Shadow policy</th><th>Type</th><th>Spacing</th><th>Entries</th><th>Resolved</th><th>5% cycles</th><th>Average cycle</th><th>Deployed</th><th>Net realized</th><th>Total equity</th><th>Max DD</th><th>Efficiency</th></tr></thead><tbody id="researchPolicies"><tr><td colspan="12">Collecting forward evidence.</td></tr></tbody></table></div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head"><div><span>Corrected evidence</span><h2>Audit 3.0 common-block comparison</h2></div><small id="auditProtocol">CASCADE-AUDIT-3.0</small></div>
+      <div class="learning-grid">
+        <div><span>Completed independent blocks</span><strong id="auditBlocks">0</strong></div>
+        <div><span>Current block ends</span><strong id="auditBlockEnds">Starting</strong></div>
+        <div><span>Random controls per block</span><strong id="auditSeeds">20</strong></div>
+        <div><span>Accounting status</span><strong id="auditReconciliation">Waiting for first block</strong></div>
+      </div>
+      <p id="auditRule" class="hint">All policies share the same market block, $2,000 commitment, terminal time, and execution-cost rules. Open inventory is forcibly marked and liquidated at block end.</p>
+      <div class="table-wrap"><table><thead><tr><th>Matched policy</th><th>Blocks</th><th>Average net return</th><th>Average terminal equity</th><th>Average max DD</th><th>Average peak risk</th><th>Ledger difference</th></tr></thead><tbody id="auditResults"><tr><td colspan="7">Collecting the first non-overlapping block.</td></tr></tbody></table></div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head"><div><span>Adaptive research</span><h2>Pattern hypotheses and proof gates</h2></div><small id="primaryMetric">Net realized profit per $1,000 deployed per day</small></div>
+      <div id="proofGates" class="learning-grid"></div>
+      <div class="learning-grid">
+        <div><span>Guidance policy</span><strong id="recommendedPolicy">Fixed 2.0</strong></div>
+        <div><span>Selection basis</span><strong id="recommendationBasis">Provisional baseline</strong></div>
+        <div><span>Hermes package gate</span><strong id="hermesPackageGate">Waiting for evidence</strong></div>
+        <div><span>Packages ready</span><strong id="packageCount">0</strong></div>
+      </div>
+      <p class="hint">Patterns remain observational until they reach their declared sample requirement. A discovered pattern creates a frozen shadow challenger; it never edits a running policy.</p>
+      <div class="table-wrap"><table><thead><tr><th>Sub-study</th><th>Status</th><th>Resolved samples</th><th>5% cycles</th><th>Cycle rate</th><th>Average MAE</th><th>Evidence requirement</th></tr></thead><tbody id="researchHypotheses"><tr><td colspan="7">Registering bounded sub-studies.</td></tr></tbody></table></div>
+      <div class="panel-head subhead"><div><h2>Hermes → Codex review inbox</h2></div><small>Packages require discussion and approval</small></div>
+      <div class="table-wrap"><table><thead><tr><th>Created</th><th>Status</th><th>Package</th><th>Summary</th></tr></thead><tbody id="researchPackages"><tr><td colspan="4">No packages yet.</td></tr></tbody></table></div>
+      <div class="panel-head subhead"><div><h2>Experimental entry-review accountability</h2></div><small id="entryReviewUsage">One review per rung</small></div>
+      <div class="table-wrap"><table><thead><tr><th>Reviewed</th><th>Candidate</th><th>Hermes decision</th><th>Confidence</th><th>Telegram</th><th>Outcome</th><th>MFE</th><th>MAE</th></tr></thead><tbody id="entryReviews"><tr><td colspan="8">No fixed-2% candidate has reached Hermes yet.</td></tr></tbody></table></div>
+    </section>
+
+    <section id="legacyLearning" class="panel legacy-ui">
+      <div class="panel-head"><div><span>Cascade learning</span><h2>Controller accountability</h2></div><small>Every reached, blocked, completed, and still-deployed layer is tracked</small></div>
+      <div class="learning-grid">
+        <div><span>Certification</span><strong id="modelStatus">Awaiting inference</strong></div>
+        <div><span>Profit-first probability</span><strong id="modelProbability">—</strong></div>
+        <div><span>Held-out AUC</span><strong id="modelAuc">—</strong></div>
+        <div><span>Continuous event feed</span><strong id="eventHealth">Starting</strong></div>
+        <div><span>Bybit derivatives</span><strong id="bybitHealth">Starting</strong></div>
+        <div><span>OKX confirmation</span><strong id="okxHealth">Starting</strong></div>
+        <div><span>Pullback episode</span><strong id="episodeState">None active</strong></div>
+        <div><span>AI review queue</span><strong id="reviewQueue">0 pending</strong></div>
+        <div><span>Samples collected</span><strong id="learnSamples">0</strong></div>
+        <div><span>Resolved samples</span><strong id="learnResolved">0</strong></div>
+        <div><span>Safe-pullback rate</span><strong id="learnRate">Not enough data</strong></div>
+      </div>
+      <div id="weights" class="weights" hidden></div>
+      <p class="hint">Rung crossings default to participation. Market data and AI may veto only when independent evidence points to exceptional downside; the next lower rung is reviewed again.</p>
+      <div class="table-wrap"><table><thead><tr><th>Signal time</th><th>Source</th><th>Directive</th><th>Outcome</th><th>Reference</th><th>MFE</th><th>MAE</th><th>Evaluated</th><th>Investigation</th></tr></thead><tbody id="investigations"><tr><td colspan="9">Layer outcomes appear after completion or the 72-hour capital-lock review.</td></tr></tbody></table></div>
+      <div class="row learning-pages"><button id="learningPrev" type="button" disabled>Newer</button><span id="learningPage">Page 1</span><button id="learningNext" type="button" disabled>Older</button></div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head"><div><span>Connections</span><h2>Automatic setup</h2></div><small>Saved locally in data/cascade.db</small></div>
+      <div class="connections">
+        <form id="telegramForm" class="connection legacy-ui">
+          <div><h3>Telegram bot</h3><span id="telegramState" class="status">Not connected</span></div>
+          <label>Bot token<input name="telegram_token" type="password" autocomplete="off" placeholder="123456:ABC…"></label>
+          <label>Chat ID<input name="telegram_chat_id" autocomplete="off" placeholder="123456789"></label>
+          <div class="row"><button type="submit">Save</button><button type="button" data-test="telegram">Test connection</button></div>
+        </form>
+        <form id="optionalForm" class="connection">
+          <div><h3>Macro, news &amp; Hermes</h3><span class="status">Optional</span></div>
+          <div class="source-statuses">
+            <span id="fredState" class="status">FRED not configured</span>
+            <span id="newsState" class="status">News not configured</span>
+          </div>
+          <label>FRED API key<input name="fred_api_key" type="password" autocomplete="off"></label>
+          <label>News RSS URL<input name="news_rss_url" type="url" placeholder="https://…/feed.xml"></label>
+          <label>Hermes command<input name="hermes_command" placeholder="hermes chat --stdin"></label>
+          <label>Overall strategy start date<input id="strategyStartDate" name="strategy_start_date" type="date"></label>
+          <button type="submit">Save optional inputs</button>
+          <div class="source-actions"><div><button type="button" data-test="fred">Test FRED</button><button class="danger" type="button" data-remove-source="fred">Remove FRED</button></div><div><button type="button" data-test="news">Test news</button><button class="danger" type="button" data-remove-source="news">Remove news</button></div></div>
+        </form>
+      </div>
+    </section>
+  </main>
+  <footer>Research only. Shadow entries and exits are simulations, never trading instructions.</footer>
+  <script src="/app.js"></script>
+</body>
+</html>

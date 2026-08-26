@@ -1,0 +1,40 @@
+db_path = "data/cascade.db"
+poll_minutes = 1
+
+[strategy]
+total_capital_usd = 2000.0
+protected_reserve_usd = 0.0
+base_lot_usd = 75.0
+min_lot_usd = 50.0
+max_lot_usd = 250.0
+take_profit_pct = 0.05
+harvest_min_pct = 0.004
+harvest_atr_multiple = 0.80
+min_drop_from_last_buy_pct = 0.015
+historical_rung_prior_pct = 0.03
+ladder_atr_multiple = 2.00
+max_rung_spacing_pct = 0.04
+lot_step_usd = 25.0
+min_remaining_slots = 16
+anchor_lookback_observations = 360
+alert_score = 65.0
+strong_alert_score = 78.0
+cooldown_minutes = 20
+outcome_hours = 72
+max_open_lots = 20
+
+[telegram]
+# Prefer the TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID environment variables.
+bot_token = ""
+chat_id = ""
+
+[data]
+# Optional. Without a key, the public FRED CSV endpoint is used.
+fred_api_key = ""
+# Optional public HTTPS RSS feed. Private/local URLs are rejected.
+news_rss_url = ""
+
+[hermes]
+# Optional trusted local Hermes command. CASCADE appends --query followed by JSON.
+# Example: command = "hermes --max_turns 1 --quiet"
+command = ""

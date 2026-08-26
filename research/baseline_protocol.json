@@ -1,0 +1,19 @@
+{
+  "protocol_version": "CASCADE-BASELINE-1.0",
+  "status": "frozen_forward_baseline",
+  "purpose": "Measure whether future adaptive challengers improve CASCADE turnover and total marked value.",
+  "capital_usd_per_policy": 2000,
+  "target_pct": 0.05,
+  "shadow_spacings_pct": [0.6, 1.0, 1.5, 2.0, 3.0],
+  "execution": "virtual_only",
+  "promotion_gates": {
+    "chronological_walk_forward_required": true,
+    "live_shadow_required": true,
+    "minimum_forward_resolved_samples": 100,
+    "must_beat_fixed_baselines": true,
+    "must_beat_matched_random_control": true,
+    "must_improve_total_marked_value": true,
+    "must_not_materially_worsen_capital_lock_or_drawdown": true,
+    "nearby_parameter_stability_required": true
+  }
+}
