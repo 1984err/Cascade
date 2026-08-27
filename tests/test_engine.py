@@ -318,12 +318,17 @@ class EngineTests(unittest.TestCase):
              patch("cascade.research_v2.subprocess.run", return_value=SimpleNamespace(stdout=response)) as run:
             maybe_hermes_batch(self.store, "hermes", now)
             maybe_hermes_batch(self.store, "hermes", now + timedelta(hours=1))
+            self.store.connection.execute(
+                "UPDATE research_ai_batches SET status='REVIEWED_WITH_USER'"
+            )
+            self.store.set_settings({"research_hermes_last_date": ""})
+            maybe_hermes_batch(self.store, "hermes", now + timedelta(days=1))
         self.assertEqual(run.call_count, 1)
         prompt = json.loads(run.call_args.args[0][-1])
         self.assertEqual(prompt["audit_kind"], "INITIAL_DESIGN_AUDIT")
         self.assertIn("selection bias", " ".join(prompt["mandate"]).lower())
         row = self.store.connection.execute("SELECT status FROM research_ai_batches").fetchone()
-        self.assertEqual(row["status"], "READY_FOR_CODEX_REVIEW")
+        self.assertEqual(row["status"], "REVIEWED_WITH_USER")
         self.assertEqual(len(list(inbox.glob("*.json"))), 1)
 
     def test_audit_uses_common_non_overlapping_blocks_and_reconciled_ledgers(self):

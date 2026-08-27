@@ -360,7 +360,8 @@ def maybe_hermes_batch(store: Store, command: str, now: datetime) -> None:
     if not command or store.setting("research_hermes_last_date") == now.date().isoformat():
         return
     prior_batches = int(store.connection.execute(
-        "SELECT COUNT(*) FROM research_ai_batches WHERE protocol_version=? AND status='READY_FOR_CODEX_REVIEW'",
+        "SELECT COUNT(*) FROM research_ai_batches WHERE protocol_version=? "
+        "AND status IN ('READY_FOR_CODEX_REVIEW','REVIEWED_WITH_USER')",
         (PROTOCOL_VERSION,),
     ).fetchone()[0])
     independent = int(store.connection.execute(
